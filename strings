@@ -1,0 +1,76 @@
+Program 1: Check Unique Characters in a Word/Phrase
+
+import java.util.Scanner;
+
+public class UniqueCharacterCheck {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a word or phrase: ");
+        String input = sc.nextLine();
+        String word = input.toLowerCase();
+        boolean isPerfect = true;
+        String reason = "";
+        for (int i = 0; i < word.length(); i++) {
+            char ch = word.charAt(i);
+            if (ch == ' ')
+                continue;
+            if (word.indexOf(ch) != word.lastIndexOf(ch)) {
+                isPerfect = false;
+                reason = "\"" + input + "\" has '" + ch + "' as repeating character";
+                break;
+            }
+        }
+
+        if (isPerfect) {
+            System.out.println("Output : PERFECT");
+            System.out.println("[Reason: \"" + input + "\" does not have any character repeating]");
+        } else {
+            System.out.println("Output : NOT PERFECT");
+            System.out.println("[Reason: " + reason + "]");
+        }
+
+        sc.close();
+    }
+}
+
+
+Program 2: Count Vowels and Consonants in a Paragraph
+
+import java.util.Scanner;
+
+public class VowelConsonantCounter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a paragraph of text: ");
+        String input = sc.nextLine();
+
+        char[] chars = input.toCharArray();
+        StringBuilder vowels = new StringBuilder();
+        StringBuilder consonants = new StringBuilder();
+
+        int vowelCount = 0, consonantCount = 0;
+
+        for (char ch : chars) {
+            if (Character.isLetter(ch)) {
+                if ("aeiouAEIOU".indexOf(ch) != -1) {
+                    vowels.append(ch).append(", ");
+                    vowelCount++;
+                } else {
+                    consonants.append(ch).append(", ");
+                    consonantCount++;
+                }
+            }
+        }
+
+        System.out.println("Vowels are: " + 
+                           (vowels.length() > 0 ? vowels.substring(0, vowels.length() - 2) : "") 
+                           + ", Total = " + vowelCount);
+
+        System.out.println("Consonants are: " + 
+                           (consonants.length() > 0 ? consonants.substring(0, consonants.length() - 2) : "") 
+                           + ", Total = " + consonantCount);
+
+        sc.close();
+    }
+}
